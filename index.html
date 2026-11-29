@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyo's Publishing House</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#fcfaff;color:#393044;
+}
+header{
+  background:white;padding:18px 6%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
+  box-shadow:0 2px 15px #ded2ee55;
+  position:sticky;top:0;z-index:5;
+}
+.logo{color:#8865b5;font-size:19px;font-weight:bold}
+nav a{
+  text-decoration:none;color:#5b5066;
+  margin-left:14px;font-size:13px;
+}
+.hero{
+  margin:28px auto;padding:42px 22px;
+  max-width:1100px;border-radius:22px;
+  background:linear-gradient(120deg,#eee3ff,#faf5ff,#e8dcfa);
+  text-align:center;
+}
+.hero h1{font-size:29px;color:#75529e;margin-bottom:12px}
+.hero p{color:#766b80;line-height:1.8}
+.search{
+  margin:22px auto 0;max-width:480px;
+  display:flex;background:white;
+  border-radius:30px;padding:6px;
+}
+.search input{
+  flex:1;min-width:0;border:0;outline:0;
+  padding:12px;background:transparent;
+}
+.search button{
+  border:0;border-radius:25px;
+  background:#9574bd;color:white;padding:10px 18px;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+h2{font-size:21px;color:#76559c;margin-bottom:18px}
+.genres{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.genres button{
+  border:1px solid #e5d8f3;background:white;
+  color:#76559c;padding:10px 16px;border-radius:22px;
+}
+.genres button:hover{background:#eee4fa}
+.books{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.book{
+  background:white;border-radius:15px;
+  overflow:hidden;box-shadow:0 3px 15px #d9c9e755;
+}
+.cover{
+  height:150px;background:linear-gradient(135deg,#d8c2f3,#f5eaff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;
+}
+.info{padding:15px}
+.info h3{font-size:16px;margin-bottom:8px}
+.info p{font-size:12px;color:#897e91;line-height:1.6}
+.tag{color:#9672bc;font-size:11px;margin-top:10px}
+footer{
+  margin-top:55px;padding:30px 15px;
+  text-align:center;background:#f0e8fa;
+  color:#796b89;font-size:12px;line-height:2;
+}
+@media(max-width:600px){
+  header{padding:15px;flex-wrap:wrap}
+  nav{width:100%;display:flex;justify-content:space-between}
+  nav a{margin:0;font-size:12px}
+  .hero{margin:18px 12px;padding:35px 15px}
+  .hero h1{font-size:23px}
+  .books{grid-template-columns:repeat(2,1fr);gap:12px}
+  .cover{height:125px}
+  .info{padding:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Nyo's Publishing House ♡</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#library">Library</a>
+    <a href="#write">Write</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to Nyo's World ♡</h1>
+  <p>
+    စာရေးသူတွေရဲ့ အိပ်မက်များနဲ့
+    စာဖတ်သူတွေရဲ့ ကမ္ဘာလေးဆီသို့။
+  </p>
+  <div class="search">
+    <input id="search" placeholder="Fiction ရှာဖွေပါ...">
+    <button onclick="findBook()">Search</button>
+  </div>
+</section>
+
+<main class="container" id="explore">
+  <h2>Explore Genres</h2>
+  <div class="genres">
+    <button onclick="filterBooks('All')">All</button>
+    <button onclick="filterBooks('Romance')">Romance</button>
+    <button onclick="filterBooks('BL')">BL</button>
+    <button onclick="filterBooks('Fantasy')">Fantasy</button>
+    <button onclick="filterBooks('Drama')">Drama</button>
+    <button onclick="filterBooks('Horror')">Horror</button>
+  </div>
+
+  <h2>Popular Fiction</h2>
+  <div class="books" id="books">
+    <div class="book" data-title="Sample Story One" data-genre="BL">
+      <div class="cover">♡</div>
+      <div class="info">
+        <h3>Sample Story One</h3>
+        <p>စာရေးသူအမည် · Fiction Description</p>
+        <div class="tag">BL · Romance</div>
+      </div>
+    </div>
+    <div class="book" data-title="Dream of Love" data-genre="Romance">
+      <div class="cover">✿</div>
+      <div class="info">
+        <h3>Dream of Love</h3>
+        <p>စာရေးသူအမည် · Fiction Description</p>
+        <div class="tag">Romance · Drama</div>
+      </div>
+    </div>
+    <div class="book" data-title="Fantasy World" data-genre="Fantasy">
+      <div class="cover">✧</div>
+      <div class="info">
+        <h3>Fantasy World</h3>
+        <p>စာရေးသူအမည် · Fiction Description</p>
+        <div class="tag">Fantasy · Adventure</div>
+      </div>
+    </div>
+  </div>
+  <p id="empty" style="display:none;text-align:center;padding:25px;color:#897e91">
+    Fiction မတွေ့ပါ။
+  </p>
+</main>
+
+<footer id="write">
+  <h3>Nyo's Publishing House ♡</h3>
+  A little world for every story.<br>
+  © 2026 Nyo's Publishing House
+</footer>
+
+<script>
+function filterBooks(genre){
+  document.querySelectorAll('.book').forEach(book=>{
+    book.style.display =
+      genre==='All'||book.dataset.genre===genre
+      ?'block':'none';
+  });
+}
+function findBook(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let count=0;
+  document.querySelectorAll('.book').forEach(book=>{
+    let match=book.dataset.title.toLowerCase().includes(q);
+    book.style.display=match?'block':'none';
+    if(match)count++;
+  });
+  document.getElementById('empty').style.display=count?'none':'block';
+}
+</script>
+</body>
+</html>
